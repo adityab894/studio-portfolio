@@ -5,5 +5,7 @@ export function GET(request) {
 }
 
 export function POST(request) {
-  return handleIntake(request, process.env);
+  return handleIntake(request, {
+    FORMSPREE_FORM_ID: process.env.FORMSPREE_FORM_ID || 'mljnoaao',
+  });
 }
