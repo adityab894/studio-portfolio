@@ -1,15 +1,29 @@
-# Aditya Studio
+<h1 align="center">Welcome to Aditya Studio 👋</h1>
+<p>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue.svg?cacheSeconds=2592000" />
+  <img src="https://img.shields.io/badge/Node.js-20.9%20or%20later-blue.svg" />
+  <a href="https://github.com/adityab894/studio-portfolio/graphs/commit-activity" target="_blank">
+    <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-yes-green.svg" />
+  </a>
+</p>
 
-A Next.js portfolio of websites, booking experiences, and business tools. Visitors can browse 21 projects, explore 15 project sites hosted inside the app, and request a website sample for their business.
+> A Next.js portfolio of websites, booking experiences, and business tools. Visitors can browse 21 projects, explore 15 project sites hosted inside the app, and request a website sample for their business.
 
-## Run locally
+## Prerequisites
 
-Use Node.js 20.9 or later and npm.
+- Node.js 20.9 or later
+
+## Install
 
 ```sh
 git clone https://github.com/adityab894/studio-portfolio.git
 cd studio-portfolio
 npm ci
+```
+
+## Usage
+
+```sh
 npm run dev
 ```
 
@@ -43,3 +57,12 @@ npm start
 ```
 
 For Vercel, import this repository, select the **Next.js** framework preset, and use the repository root as the project directory. The app needs a server runtime for the enquiry API and the dynamically rendered project sites.
+
+## Author
+
+👤 **Aditya Bisht**
+
+* Github: [@adityab894](https://github.com/adityab894)
+
+***
+_This README was generated with ❤️ by [readme-md-generator](https://github.com/kefranabg/readme-md-generator)_
