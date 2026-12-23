@@ -1,5 +1,4 @@
 const email = 'adityabisht894@gmail.com'
-const instagram = 'https://www.instagram.com/_chetan_pujari/'
 const initialMail = 'mailto:' + email + '?subject=' + encodeURIComponent('A website sample for my business')
 const channels = {
   email: { label: 'Your email address', placeholder: 'you@business.com', type: 'email', autocomplete: 'email' },
@@ -26,8 +25,7 @@ export function samplePage(params = new URLSearchParams()) {
       <p class="sample-lead">Tell us what your website should help customers or staff do. We’ll use that as the starting point for your sample.</p>
       <div class="sample-contact">
         <h2>Already in touch?</h2>
-        <p>Reply in our original Instagram conversation, or send your brief by email.</p>
-        <a href="${instagram}" target="_blank" rel="noopener noreferrer">Instagram @_chetan_pujari <span aria-hidden="true">↗</span></a>
+        <p>You can also send your brief by email.</p>
         <a href="${initialMail}" data-mail>Email Aditya <span aria-hidden="true">↗</span></a>
         <span class="sample-address">${email}</span>
       </div>

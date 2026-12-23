@@ -120,6 +120,24 @@ async function submit(request, env) {
   if (typeof values === 'string') return issue(values, 422)
   const id = request.headers.get('Idempotency-Key') || payload.requestId || ''
   if (typeof id !== 'string' || !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/iu.test(id)) return issue('Reload the form to start a new request.', 400)
+  if (env.FORMSPREE_FORM_ID) {
+    const formId = env.FORMSPREE_FORM_ID.trim()
+    if (!/^[a-z0-9]+$/i.test(formId)) return issue('Email delivery is unavailable. Please email your brief.', 503)
+    const response = await fetch('https://formspree.io/f/' + formId, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      redirect: 'error',
+      signal: AbortSignal.timeout(9000),
+      body: JSON.stringify({
+        ...values,
+        reference: id,
+        subject: 'Aditya Studio sample enquiry',
+        ...(values.replyMethod === 'email' ? { email: values.contact } : {})
+      })
+    })
+    if (!response.ok) return issue('Your request could not be confirmed. Retry or email your brief.', 503)
+    return json({ saved: true, reference: id }, 201)
+  }
   const now = Math.floor(Date.now() / 1000)
   const address = request.headers.get('CF-Connecting-IP')
   // Cloudflare supplies this header in production. A local/forwarding adapter can omit it.
