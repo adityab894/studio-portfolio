@@ -26,10 +26,7 @@ export default function StudioShell({ path, children }) {
     </div></header>
     {children}
     <footer className="studio-footer"><div className="wrap foot-inner"><Brand/>
-      <div className="foot-contact"><a href="mailto:adityabisht894@gmail.com">Email Aditya</a>
-        <a href="https://www.instagram.com/_chetan_pujari/">Instagram</a>
-        <a href="https://nfcportfolio-two.vercel.app/">Personal portfolio</a></div>
-      <span>© Chetan Pujari</span>
+      <span>© Aditya Bisht</span>
     </div></footer>
     <script type="module" src="/ui/main.js"/>
   </>;
