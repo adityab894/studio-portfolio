@@ -51,7 +51,7 @@ async function readPayload(request) {
 function validate(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return 'Send your request using the sample form.'
   const limits = { business: 120, replyMethod: 12, contact: 254, brief: 1400, website: 400, industry: 80, project: 80, solution: 80 }
-  if (payload.companyFax) return 'Please contact Chetan by email to request your sample.'
+  if (payload.companyFax) return 'Please contact Aditya by email to request your sample.'
   const clean = {}
   for (const [field, limit] of Object.entries(limits)) {
     const value = payload[field] ?? ''
@@ -61,7 +61,7 @@ function validate(payload) {
   if (!clean.business || !clean.brief) return 'Add your business name and what you would like to see.'
   switch (clean.replyMethod) {
     case 'email':
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(clean.contact)) return 'Enter an email address where Chetan can reply.'
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(clean.contact)) return 'Enter an email address where Aditya can reply.'
       clean.contact = clean.contact.toLowerCase()
       break
     case 'instagram':
@@ -73,7 +73,7 @@ function validate(payload) {
       if (!/^\+[1-9]\d{6,14}$/u.test(clean.contact)) return 'Include the country code in your phone number, such as +91.'
       break
     default:
-      return 'Choose how Chetan should reply.'
+      return 'Choose how Aditya should reply.'
   }
   if (clean.website) {
     try {
@@ -143,7 +143,7 @@ async function submit(request, env) {
   // A request with a lost response can safely retry after the hourly limit was reached.
   const prior = await env.SITE_DB.prepare(`SELECT business, reply_method, contact, brief, website, industry, project, solution
     FROM sample_requests WHERE id = ?`).bind(id).first()
-  if (!prior) return issue('Several requests have already been received. Try again later or email Chetan.', 429, { 'Retry-After': '3600' })
+  if (!prior) return issue('Several requests have already been received. Try again later or email Aditya.', 429, { 'Retry-After': '3600' })
   const keys = ['business', 'reply_method', 'contact', 'brief', 'website', 'industry', 'project', 'solution']
   if (keys.some((key, index) => prior[key] !== fields[index])) return issue('This request has already been saved with different details. Start a new request to send an update.', 409)
   return json({ saved: true, reference: id })
@@ -155,6 +155,6 @@ export async function handleIntake(request, env = {}) {
     if (request.method !== 'POST') return issue('Method unavailable.', 405, { Allow: 'GET, POST' })
     return await submit(request, env)
   } catch {
-    return issue('We could not confirm a saved request. Retry here or email Chetan.', 503)
+    return issue('We could not confirm a saved request. Retry here or email Aditya.', 503)
   }
 }

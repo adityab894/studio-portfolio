@@ -1,4 +1,4 @@
-const email = 'chetanpujari92@gmail.com'
+const email = 'adityabisht894@gmail.com'
 const instagram = 'https://www.instagram.com/_chetan_pujari/'
 const initialMail = 'mailto:' + email + '?subject=' + encodeURIComponent('A website sample for my business')
 const channels = {
@@ -28,7 +28,7 @@ export function samplePage(params = new URLSearchParams()) {
         <h2>Already in touch?</h2>
         <p>Reply in our original Instagram conversation, or send your brief by email.</p>
         <a href="${instagram}" target="_blank" rel="noopener noreferrer">Instagram @_chetan_pujari <span aria-hidden="true">↗</span></a>
-        <a href="${initialMail}" data-mail>Email Chetan <span aria-hidden="true">↗</span></a>
+        <a href="${initialMail}" data-mail>Email Aditya <span aria-hidden="true">↗</span></a>
         <span class="sample-address">${email}</span>
       </div>
     </div>
@@ -56,7 +56,7 @@ export function samplePage(params = new URLSearchParams()) {
 
 function updateMail(root, values) {
   const body = [
-    'Hi Chetan, I’d like a free sample for ' + (values.business?.trim() || 'my business') + '.',
+    'Hi Aditya, I’d like a free sample for ' + (values.business?.trim() || 'my business') + '.',
     values.brief && 'What I’d like to see: ' + values.brief,
     values.website && 'Current website: ' + values.website,
     values.contact && 'Reply by ' + values.replyMethod + ': ' + values.contact,
